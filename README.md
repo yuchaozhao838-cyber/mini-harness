@@ -14,6 +14,8 @@ node src/main.ts --task "修掉失败的测试"        # Run 模式：完成必�
 
 ## 30 秒上手
 
+> 不想装 Node？直接下载 Windows 安装包：[**Releases**](https://github.com/yuchaozhao838-cyber/mini-harness/releases)
+
 ```powershell
 cd mini-harness
 
