@@ -1,0 +1,40 @@
+{
+  "id": "05-new-cli",
+  "name": "从模板起一个 CLI 项目",
+  "description": "0→1：用 node-cli 模板起项目，模板自带的验收命令要全过。",
+  "kind": "new-app",
+  "template": "node-cli",
+  "task": "起一个命令行项目，先让模板自带的测试通过。",
+  "verify": [
+    {
+      "id": "V1",
+      "level": "L1",
+      "command": "node --test",
+      "proves": "模板自带测试通过"
+    },
+    {
+      "id": "V2",
+      "level": "L2",
+      "command": "node src/index.mjs --name mini",
+      "proves": "CLI 入口能跑"
+    }
+  ],
+  "budget": {
+    "maxSteps": 14,
+    "maxRepairRounds": 0,
+    "maxStalls": 3,
+    "maxWallMs": 0
+  },
+  "expect": {
+    "status": "passed",
+    "maxSteps": 14,
+    "requireEvidence": [
+      "V1"
+    ]
+  },
+  "mockScript": [
+    {
+      "text": "模板已经能跑，不需要改。"
+    }
+  ]
+}

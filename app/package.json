@@ -1,0 +1,9 @@
+{
+  "name": "mini-harness-desktop",
+  "productName": "mini-harness",
+  "version": "0.18.1",
+  "description": "mini-harness desktop shell",
+  "author": "mini-harness",
+  "main": "main.cjs",
+  "private": true
+}

@@ -1,0 +1,81 @@
+{
+  "appId": "dev.mini-harness.app",
+  "productName": "mini-harness",
+  "copyright": "mini-harness",
+  "directories": {
+    "app": "app",
+    "output": "dist",
+    "buildResources": "build"
+  },
+  "asar": true,
+  "files": [
+    "main.cjs",
+    "server.cjs",
+    "preload.cjs",
+    "icon.png"
+  ],
+  "extraResources": [
+    {
+      "from": "src",
+      "to": "app/src"
+    },
+    {
+      "from": "web",
+      "to": "app/web"
+    },
+    {
+      "from": "app/node.exe",
+      "to": "node.exe"
+    },
+    {
+      "from": "evals",
+      "to": "app/evals",
+      "filter": [
+        "**/*.json",
+        "!results/**"
+      ]
+    }
+  ],
+  "extraFiles": [
+    {
+      "from": "launch.cmd",
+      "to": "launch.cmd"
+    },
+    {
+      "from": "launch.vbs",
+      "to": "launch.vbs"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "build/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "mini-harness",
+    "include": "build/installer.nsh",
+    "artifactName": "mini-harness-${version}-setup.exe",
+    "deleteAppDataOnUninstall": false
+  },
+  "portable": {
+    "artifactName": "mini-harness-${version}-portable.exe",
+    "requestExecutionLevel": "user"
+  }
+}

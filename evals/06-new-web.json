@@ -1,0 +1,40 @@
+{
+  "id": "06-new-web",
+  "name": "从模板起一个网页项目（含静态检查）",
+  "description": "0→1：web-static 模板 + L2 检查脚本，离线可跑。",
+  "kind": "new-app",
+  "template": "web-static",
+  "task": "起一个网页项目，让模板自带的检查通过。",
+  "verify": [
+    {
+      "id": "V1",
+      "level": "L1",
+      "command": "node --test",
+      "proves": "模板自带测试通过"
+    },
+    {
+      "id": "V2",
+      "level": "L2",
+      "command": "node scripts/check.mjs",
+      "proves": "页面结构与脚本检查通过"
+    }
+  ],
+  "budget": {
+    "maxSteps": 14,
+    "maxRepairRounds": 0,
+    "maxStalls": 3,
+    "maxWallMs": 0
+  },
+  "expect": {
+    "status": "passed",
+    "maxSteps": 14,
+    "requireEvidence": [
+      "V2"
+    ]
+  },
+  "mockScript": [
+    {
+      "text": "模板自带的页面已经满足检查。"
+    }
+  ]
+}

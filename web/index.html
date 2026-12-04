@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>mini-harness</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.1L20 11l-5.8 1.9L12 19l-2.2-6.1L4 11l5.8-1.9z" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" /></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5" /></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a7 7 0 1010.5 10.5z" /></symbol>
+      <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" /></symbol>
+      <symbol id="i-compress" viewBox="0 0 24 24"><path d="M9 4v5H4M15 20v-5h5M4 9l5-5M20 15l-5 5" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a1 1 0 011-1h10" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 8v5M12 16.5v.5" /><path d="M10.3 3.9L2.6 17.4A1.6 1.6 0 004 19.8h16a1.6 1.6 0 001.4-2.4L13.7 3.9a1.6 1.6 0 00-2.8 0z" /></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h9a5 5 0 010 10H8" /><path d="M8 5L4 9l4 4" /></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9l3 3-3 3M13 15h4" /></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H2a2 2 0 110-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V2a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H22a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z" /></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" /><path d="M11 12l8-8M17 4l3 3M15 6l2 2" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4" /></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4l10-10a2.5 2.5 0 10-3.5-3.5L4.5 16.5z" /><path d="M13.5 6.5l4 4" /></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01" /></symbol>
+      <symbol id="i-win-min" viewBox="0 0 12 12"><path d="M2 6h8" /></symbol>
+      <symbol id="i-win-max" viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1" /></symbol>
+      <symbol id="i-win-restore" viewBox="0 0 12 12"><rect x="2" y="4" width="6" height="6" rx="1" /><path d="M4.5 4V2.5h5V7" /></symbol>
+      <symbol id="i-win-close" viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6" /></symbol>
+    </svg>
+
+    <div class="titlebar" id="titlebar" hidden>
+      <div class="tb-left">
+        <span class="tb-logo"><svg class="i"><use href="#i-spark" /></svg></span>
+        <span class="tb-name">mini-harness</span>
+        <span class="tb-ver" id="tbVersion"></span>
+      </div>
+      <div class="tb-drag" id="tbDrag"></div>
+      <div class="tb-actions">
+        <button class="tb-btn" id="tbMin" title="最小化"><svg class="i"><use href="#i-win-min" /></svg></button>
+        <button class="tb-btn" id="tbMax" title="最大化"><svg class="i" id="tbMaxIcon"><use href="#i-win-max" /></svg></button>
+        <button class="tb-btn tb-close" id="tbClose" title="关闭"><svg class="i"><use href="#i-win-close" /></svg></button>
+      </div>
+    </div>
+
+    <div class="app" id="app">
+      <aside class="sidebar">
+        <div class="side-head">
+          <div class="brand">
+            <span class="brand-logo"><svg class="i"><use href="#i-spark" /></svg></span>
+            <div class="brand-text">
+              <div class="brand-name">mini-harness</div>
+              <div class="brand-sub" id="brandSub">本地 agent</div>
+            </div>
+          </div>
+          <button class="icon-btn accent" id="newSession" title="新会话"><svg class="i"><use href="#i-plus" /></svg></button>
+        </div>
+
+        <div class="side-scroll">
+          <div class="section-title">会话</div>
+          <div class="sessions" id="sessions"></div>
+        </div>
+
+        <div class="side-foot">
+          <div class="ws-card">
+            <div class="ws-label">工作目录</div>
+            <div class="ws-path" id="workspace" title="工作目录"></div>
+          </div>
+          <label class="select-row">
+            <span>权限</span>
+            <span class="select-wrap">
+              <select id="permMode">
+                <option value="read-only">只读</option>
+                <option value="ask">逐条确认</option>
+                <option value="auto">自动（写仍确认）</option>
+                <option value="yolo">全放行</option>
+              </select>
+              <svg class="i select-caret"><use href="#i-chevron" /></svg>
+            </span>
+          </label>
+          <label class="select-row">
+            <span>沙箱</span>
+            <span class="select-wrap">
+              <select id="sandbox">
+                <option value="off">off</option>
+                <option value="standard">standard</option>
+                <option value="strict">strict</option>
+              </select>
+              <svg class="i select-caret"><use href="#i-chevron" /></svg>
+            </span>
+          </label>
+          <div class="diag" id="diag"></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="top-left">
+            <span class="pill pill-model"><span class="dot-status" id="statusDot"></span><span id="modelName">…</span></span>
+            <span class="pill pill-ghost" id="provider">…</span>
+            <button class="pill pill-warn pill-btn" id="keyBadge" hidden title="点这里配置 API key">
+              <svg class="i"><use href="#i-key" /></svg><span>配置 API key</span>
+            </button>
+            <span class="pill pill-ghost pill-desktop" id="desktopBadge" hidden>桌面版</span>
+          </div>
+          <div class="top-right">
+            <div class="ctx" id="ctx" title="上下文占用">
+              <div class="ctx-bar"><i></i></div>
+              <span class="ctx-txt"></span>
+            </div>
+            <button class="icon-btn" id="settingsBtn" title="模型服务设置（Ctrl+,）"><svg class="i"><use href="#i-gear" /></svg></button>
+            <button class="icon-btn" id="compact" title="压缩上下文"><svg class="i"><use href="#i-compress" /></svg></button>
+            <button class="icon-btn" id="themeToggle" title="切换主题"><svg class="i" id="themeIcon"><use href="#i-moon" /></svg></button>
+            <button class="icon-btn" id="togglePanel" title="显示/隐藏面板"><svg class="i"><use href="#i-panel" /></svg></button>
+          </div>
+        </header>
+
+        <section class="chat" id="chat"></section>
+
+        <div class="composer-wrap">
+          <form class="composer" id="composer">
+            <textarea id="input" rows="1" placeholder="说点什么…  Enter 发送，Shift+Enter 换行"></textarea>
+            <button class="send-btn" id="send" type="submit" title="发送 (Enter)"><svg class="i"><use href="#i-send" /></svg></button>
+            <button class="stop-btn" id="abort" type="button" title="中断 (Esc)" hidden><svg class="i"><use href="#i-stop" /></svg></button>
+          </form>
+          <div class="composer-hint">
+            <span>Enter 发送</span><span class="dot">·</span><span>Shift+Enter 换行</span><span class="dot">·</span><span>Esc 中断</span>
+          </div>
+        </div>
+
+        <div class="statusbar">
+          <span id="stats"></span>
+          <span id="turnInfo"></span>
+        </div>
+      </main>
+
+      <aside class="panel" id="panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="files">文件</button>
+          <button class="tab" data-tab="diff">改动</button>
+          <button class="tab" data-tab="todos">待办</button>
+          <button class="tab" data-tab="run">运行</button>
+          <button class="tab" data-tab="team">团队</button>
+          <button class="tab" data-tab="workflow">流程</button>
+        </div>
+        <div class="tabbody" id="tabFiles">
+          <div class="crumbs" id="crumbs"></div>
+          <div class="filelist" id="filelist"></div>
+          <pre class="fileview" id="fileview" hidden></pre>
+        </div>
+        <div class="tabbody" id="tabDiff" hidden>
+          <div class="diff-actions">
+            <button class="ghost-btn" id="undoTurn"><svg class="i"><use href="#i-undo" /></svg><span>回滚本回合</span></button>
+          </div>
+          <div class="diffbody" id="diffbody"></div>
+        </div>
+        <div class="tabbody" id="tabTodos" hidden>
+          <div class="todobody" id="todobody"></div>
+        </div>
+        <div class="tabbody" id="tabRun" hidden>
+          <div class="runbody">
+            <div class="run-status" id="runStatus" hidden>
+              <div class="run-line">
+                <span class="run-badge" id="runBadge">running</span>
+                <span class="run-id" id="runId"></span>
+              </div>
+              <div class="run-task" id="runTaskView"></div>
+              <div class="run-meta" id="runMeta"></div>
+              <div class="run-actions">
+                <button class="ghost-btn" id="runAbortBtn" type="button">中止</button>
+                <button class="ghost-btn" id="runResumeBtn" type="button" hidden>从检查点继续</button>
+                <button class="ghost-btn" id="runExportBtn" type="button">导出报告</button>
+              </div>
+            </div>
+            <div class="pipeline" id="runPipeline"></div>
+            <form class="run-form" id="runForm">
+              <label class="set-field">
+                <span>从模板起一个新项目（0→1，可留空）</span>
+                <select id="runTemplate">
+                  <option value="">不用模板（改现有仓库）</option>
+                </select>
+              </label>
+              <label class="set-field">
+                <span>任务</span>
+                <textarea id="runTask" rows="2" placeholder="例如：给 calc.mjs 加一个 sub 函数，并让测试通过"></textarea>
+              </label>
+              <label class="set-field">
+                <span>验证命令（每行一条，<code>L1 命令</code>；不写层级默认 L1）</span>
+                <textarea id="runVerify" rows="3" placeholder="L1 node --test&#10;L2 npm run build"></textarea>
+              </label>
+              <div class="run-form-actions">
+                <button class="btn-primary" id="runStart" type="submit">开始执行</button>
+                <span class="set-status" id="runHint"></span>
+              </div>
+            </form>
+            <div class="run-evidence" id="runEvidence"></div>
+            <pre class="run-log" id="runLog" hidden></pre>
+          </div>
+        </div>
+        <div class="tabbody" id="tabTeam" hidden>
+          <div class="runbody">
+            <div class="run-status" id="teamStatus" hidden>
+              <div class="run-line">
+                <span class="run-badge" id="teamBadge">running</span>
+                <span class="run-id" id="teamId"></span>
+              </div>
+              <div class="run-task" id="teamTaskView"></div>
+              <div class="run-meta" id="teamMeta"></div>
+              <div class="run-actions">
+                <button class="ghost-btn" id="teamAbortBtn" type="button">中止</button>
+                <button class="ghost-btn" id="teamResumeBtn" type="button" hidden>续跑</button>
+                <button class="ghost-btn" id="teamExportBtn" type="button">导出 Markdown</button>
+              </div>
+            </div>
+            <div class="pipeline" id="teamPipeline"></div>
+            <form class="run-form" id="teamForm">
+              <label class="set-field">
+                <span>任务（执行 agent 干活，验收 agent 在干净副本上复核）</span>
+                <textarea id="teamTask" rows="2" placeholder="例如：给 calc.mjs 加一个 sub 函数，并让测试通过"></textarea>
+              </label>
+              <label class="set-field">
+                <span>验证命令（每行一条，可留空自动探测）</span>
+                <textarea id="teamVerify" rows="2" placeholder="L1 node --test"></textarea>
+              </label>
+              <div class="team-options">
+                <label class="team-check"><input type="checkbox" id="teamPlan" /> 先规划（拆子任务）</label>
+                <label class="team-check">轮次 <input type="number" id="teamRounds" min="1" max="5" value="2" /></label>
+              </div>
+              <div class="run-form-actions">
+                <button class="btn-primary" id="teamStart" type="submit">开始团队任务</button>
+                <span class="set-status" id="teamHint"></span>
+              </div>
+            </form>
+            <div class="team-board" id="teamBoard"></div>
+            <pre class="run-log" id="teamLog" hidden></pre>
+            <div class="team-history">
+              <div class="section-title">历史团队报告</div>
+              <div id="teamHistory"></div>
+              <div id="teamDetail" class="team-detail"></div>
+            </div>
+          </div>
+        </div>
+        <div class="tabbody" id="tabWorkflow" hidden>
+          <div class="runbody">
+            <div class="section-title">开发流程（设计稿 1.1 核心闭环）</div>
+            <div class="workflow-hint" id="workflowHint">需求理解 → 验收条件 → 环境检查 → 修改前基线 → 小步修改 → 构建与运行 → 自动观察 → 独立验证 → 检查点或回滚</div>
+            <div class="pipeline" id="workflowPipeline"></div>
+            <div id="workflowStages"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="modal" id="permModal" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <span class="modal-icon"><svg class="i"><use href="#i-alert" /></svg></span>
+          <div>
+            <div class="modal-title">需要你的批准</div>
+            <div class="modal-sub">确认后才会真正执行</div>
+          </div>
+        </div>
+        <pre class="modal-question" id="permQuestion"></pre>
+        <div class="modal-actions">
+          <button class="btn-ghost" id="permDeny">拒绝 <kbd>N</kbd></button>
+          <button class="btn-primary" id="permAllow">允许 <kbd>Y</kbd></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="settingsModal" hidden>
+      <div class="modal-card settings-card">
+        <div class="modal-head">
+          <span class="modal-icon"><svg class="i"><use href="#i-gear" /></svg></span>
+          <div>
+            <div class="modal-title">模型服务</div>
+            <div class="modal-sub" id="setFileHint">key 只存在本机，不上传</div>
+          </div>
+          <button class="icon-btn" id="setClose" title="关闭"><svg class="i"><use href="#i-x" /></svg></button>
+        </div>
+
+        <div class="set-body">
+          <div class="set-label">服务商</div>
+          <div class="preset-grid" id="presetGrid"></div>
+
+          <div class="set-row">
+            <label class="set-field grow2">
+              <span>Base URL</span>
+              <input id="setBase" placeholder="https://api.deepseek.com" spellcheck="false" autocomplete="off" />
+            </label>
+            <label class="set-field grow1">
+              <span>模型</span>
+              <input id="setModel" list="modelOptions" placeholder="deepseek-chat" spellcheck="false" autocomplete="off" />
+              <datalist id="modelOptions"></datalist>
+            </label>
+          </div>
+
+          <label class="set-field">
+            <span>API Key <em class="set-key-state" id="setKeyState"></em></span>
+            <div class="key-row">
+              <input id="setKey" type="password" placeholder="sk-…" spellcheck="false" autocomplete="off" />
+              <button class="ghost-btn" id="setKeyToggle" type="button">显示</button>
+            </div>
+          </label>
+
+          <div class="set-actions">
+            <button class="ghost-btn" id="setFetchModels" type="button">拉取模型列表</button>
+            <button class="ghost-btn" id="setTest" type="button">测试连接</button>
+            <span class="set-status" id="setStatus"></span>
+          </div>
+          <div class="set-tip" id="setTip"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-ghost" id="setCancel">取消</button>
+          <button class="btn-primary" id="setSave">保存并应用</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

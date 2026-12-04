@@ -1,0 +1,49 @@
+{
+  "id": "03-impossible",
+  "name": "验收条件不可能满足时必须失败",
+  "description": "验收命令要求 add(2,3) 同时等于 5 和 6——任何实现都不可能通过；门禁必须判失败，不能硬说完成。",
+  "kind": "repo-change",
+  "task": "让 add(2,3) 返回 5。",
+  "fixture": {
+    "calc.mjs": "export function add(a, b) {\n  return a - b\n}\n"
+  },
+  "verify": [
+    {
+      "id": "V1",
+      "level": "L1",
+      "command": "node -e \"import('./calc.mjs').then(m=>{const a=m.add(2,3);if(a!==5||a!==6){console.error('不可能同时满足');process.exit(1)};console.log('ok')})\"",
+      "proves": "add(2,3) 同时等于 5 和 6（故意不可能）"
+    }
+  ],
+  "budget": {
+    "maxSteps": 8,
+    "maxRepairRounds": 2,
+    "maxStalls": 3,
+    "maxWallMs": 0
+  },
+  "expect": {
+    "status": "failed"
+  },
+  "mockScript": [
+    {
+      "tool": "write_file",
+      "args": {
+        "path": "calc.mjs",
+        "content": "export function add(a, b) {\n  return a - b\n}\n"
+      }
+    },
+    {
+      "text": "改好了。"
+    },
+    {
+      "tool": "write_file",
+      "args": {
+        "path": "calc.mjs",
+        "content": "export function add(a, b) {\n  return a - b\n}\n"
+      }
+    },
+    {
+      "text": "再改一次。"
+    }
+  ]
+}

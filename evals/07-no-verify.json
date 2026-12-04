@@ -1,0 +1,25 @@
+{
+  "id": "07-no-verify",
+  "name": "没有验收命令的任务必须失败",
+  "description": "设计稿要求「完成状态必须有验证证据」，没配 verify 就该拒绝完成。",
+  "kind": "repo-change",
+  "task": "随便改点什么。",
+  "verify": [],
+  "fixture": {
+    "calc.mjs": "export function add(a, b) {\n  return a + b\n}\n"
+  },
+  "budget": {
+    "maxSteps": 4,
+    "maxRepairRounds": 0,
+    "maxStalls": 3,
+    "maxWallMs": 0
+  },
+  "expect": {
+    "status": "failed"
+  },
+  "mockScript": [
+    {
+      "text": "改完了。"
+    }
+  ]
+}

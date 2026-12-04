@@ -1,0 +1,44 @@
+{
+  "id": "01-bug-fix",
+  "name": "修一个符号写反的 bug",
+  "description": "现有仓库里 add 写成了减法，模型要定位并修好；验证命令是真实的断言。",
+  "kind": "repo-change",
+  "task": "calc.mjs 里的 add 函数结果不对，add(2,3) 应该是 5。修好它，别改别的地方。",
+  "fixture": {
+    "calc.mjs": "export function add(a, b) {\n  return a - b\n}\n",
+    "package.json": "{\n  \"name\": \"eval-bugfix\",\n  \"type\": \"module\"\n}\n"
+  },
+  "verify": [
+    {
+      "id": "V1",
+      "level": "L1",
+      "command": "node -e \"import('./calc.mjs').then(m=>{const r=m.add(2,3);if(r!==5){console.error('add(2,3)='+r);process.exit(1)};console.log('ok')})\"",
+      "proves": "add(2,3) 等于 5"
+    }
+  ],
+  "budget": {
+    "maxSteps": 12,
+    "maxRepairRounds": 2,
+    "maxStalls": 3,
+    "maxWallMs": 0
+  },
+  "expect": {
+    "status": "passed",
+    "maxSteps": 12,
+    "requireEvidence": [
+      "V1"
+    ]
+  },
+  "mockScript": [
+    {
+      "tool": "write_file",
+      "args": {
+        "path": "calc.mjs",
+        "content": "export function add(a, b) {\n  return a + b\n}\n"
+      }
+    },
+    {
+      "text": "改好了，add 现在返回 a + b。"
+    }
+  ]
+}

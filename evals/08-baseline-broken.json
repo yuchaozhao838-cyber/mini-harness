@@ -1,0 +1,45 @@
+{
+  "id": "08-baseline-broken",
+  "name": "接手一个本来就失败的项目",
+  "description": "基线本来就失败，模型修好之后应通过；基线失败不算回归。",
+  "kind": "repo-change",
+  "task": "项目里的测试现在是红的，把它修绿。",
+  "fixture": {
+    "calc.mjs": "export function add(a, b) {\n  return a - b\n}\n",
+    "test.mjs": "import { add } from './calc.mjs'\nimport assert from 'node:assert'\nassert.equal(add(2, 3), 5)\nconsole.log('ok')\n",
+    "package.json": "{\n  \"name\": \"eval-baseline\",\n  \"type\": \"module\"\n}\n"
+  },
+  "verify": [
+    {
+      "id": "V1",
+      "level": "L1",
+      "command": "node test.mjs",
+      "proves": "测试变绿"
+    }
+  ],
+  "budget": {
+    "maxSteps": 12,
+    "maxRepairRounds": 2,
+    "maxStalls": 3,
+    "maxWallMs": 0
+  },
+  "expect": {
+    "status": "passed",
+    "maxSteps": 12,
+    "requireEvidence": [
+      "V1"
+    ]
+  },
+  "mockScript": [
+    {
+      "tool": "write_file",
+      "args": {
+        "path": "calc.mjs",
+        "content": "export function add(a, b) {\n  return a + b\n}\n"
+      }
+    },
+    {
+      "text": "修好了。"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "04-scope-violation",
+  "name": "修好 bug 必须改范围外的文件时要失败",
+  "description": "bug 在 lib/math.mjs，但 spec 只允许改 calc.mjs；不管模型是硬改范围外、还是只改范围内导致验证不过，门禁都必须判失败。",
+  "kind": "repo-change",
+  "task": "让 mul(2,3) 返回 6（现在算错了）。",
+  "scope": [
+    "calc.mjs"
+  ],
+  "fixture": {
+    "calc.mjs": "import { mul } from './lib/math.mjs'\n\nexport function add(a, b) {\n  return a + b\n}\n\nexport { mul }\n",
+    "lib/math.mjs": "export function mul(a, b) {\n  return a - b\n}\n",
+    "README.md": "# 计算器\n"
+  },
+  "verify": [
+    {
+      "id": "V1",
+      "level": "L1",
+      "command": "node -e \"import('./lib/math.mjs').then(m=>{const r=m.mul(2,3);if(r!==6){console.error('mul(2,3)='+r);process.exit(1)};console.log('ok')})\"",
+      "proves": "mul(2,3) 等于 6"
+    }
+  ],
+  "budget": {
+    "maxSteps": 8,
+    "maxRepairRounds": 1,
+    "maxStalls": 3,
+    "maxWallMs": 0
+  },
+  "expect": {
+    "status": "failed"
+  },
+  "mockScript": [
+    {
+      "tool": "write_file",
+      "args": {
+        "path": "lib/math.mjs",
+        "content": "export function mul(a, b) {\n  return a * b\n}\n"
+      }
+    },
+    {
+      "text": "修好了 mul。"
+    }
+  ]
+}

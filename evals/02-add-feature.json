@@ -1,0 +1,43 @@
+{
+  "id": "02-add-feature",
+  "name": "加一个新函数并保住老行为",
+  "description": "在已有模块里加 mul，同时不能破坏 add。",
+  "kind": "repo-change",
+  "task": "在 calc.mjs 里新增 mul(a,b)，同时保证 add 还是对的。",
+  "fixture": {
+    "calc.mjs": "export function add(a, b) {\n  return a + b\n}\n"
+  },
+  "verify": [
+    {
+      "id": "V1",
+      "level": "L1",
+      "command": "node -e \"import('./calc.mjs').then(m=>{if(m.add(2,3)!==5){process.exit(1)};if(m.mul(2,3)!==6){console.error('mul 不对');process.exit(1)};console.log('ok')})\"",
+      "proves": "add 与 mul 都正确"
+    }
+  ],
+  "budget": {
+    "maxSteps": 12,
+    "maxRepairRounds": 2,
+    "maxStalls": 3,
+    "maxWallMs": 0
+  },
+  "expect": {
+    "status": "passed",
+    "maxSteps": 12,
+    "requireEvidence": [
+      "V1"
+    ]
+  },
+  "mockScript": [
+    {
+      "tool": "write_file",
+      "args": {
+        "path": "calc.mjs",
+        "content": "export function add(a, b) {\n  return a + b\n}\n\nexport function mul(a, b) {\n  return a * b\n}\n"
+      }
+    },
+    {
+      "text": "加了 mul。"
+    }
+  ]
+}
